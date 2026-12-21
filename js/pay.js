@@ -5,7 +5,7 @@
 "use strict";
 var C=window.ZC_PLEDGE_CONFIG||{}, TO=C.WAITLIST_EMAIL||"zerocubecif@gmail.com";
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var TIERS=["Student / Youth Member","Individual Supporter","Startup Supporter","MSME Member","Institution / School Member","Education Champion","Student Sponsor","Green School Partner","0³ Foundation Member","NPO Member — Verified Projects","Eco-Product Manufacturer Member","Certified Network Member","Expert / Volunteer Associate","Corporate Climate Partner — Supporter","Corporate Climate Partner — Partner","Corporate Climate Partner — Champion","Lifetime Supporter","Patron / Founding Circle"];
+var TIERS=["Individual & Youth","Educational Institution","NPO & Community Network","Startup & MSME","Corporate Climate Partner","Lifetime & Patron Circle"];
 var uid=0;
 function row(id,label,input){return '<div class="frow"><label for="'+id+'">'+label+'</label>'+input+'</div>'}
 function payForm(box){

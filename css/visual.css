@@ -164,6 +164,13 @@ details.vd>.vdb .page-hero{display:none}
 .vlp-cards{grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
 .vlp-cards .vb{padding:14px}.vlp-cards h3{font-size:1.02rem}.vlp-cards .vic{width:40px;height:40px}.vlp-cards .vic svg{width:22px;height:22px}
 .tier .tincl.lp{background:#FFF6E0;color:#6B4A0E}
+.grid.tiers6{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tier .tlevels{list-style:none;padding:0;margin:8px 0 4px}
+.tier .tlevels li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.tier .tlevels li:last-child{border-bottom:0}
+.tier .tlevels span{flex:1 1 auto;min-width:0}
+.tier .tlevels b{color:var(--forest);white-space:nowrap;font-size:.95rem;flex:0 0 auto}
+.tier .tfree{color:#1F6B43;font-weight:800}
 @media (max-width:760px){.vlp{grid-template-columns:1fr}.vlp-cards{grid-template-columns:1fr}}
 /* SARAF PHOTOS (27 Oct 2026): keep people in frame */
 body img[src*="zc-school-talk"]{object-position:22% 50%!important}

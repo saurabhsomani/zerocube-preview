@@ -206,7 +206,7 @@ figcaption,.cap{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.
 @media(max-width:900px){.chooser{grid-template-columns:1fr 1fr}}@media(max-width:560px){.chooser{grid-template-columns:1fr}}
 .howjoin{margin-top:30px;background:#F3F8F5;border-radius:var(--r);padding:24px}
 .steps4.mini{list-style:none;padding:0;margin:12px 0 18px}.steps4.mini .s4 b{display:block;color:var(--navy);margin-top:6px}
-.tier{scroll-margin-top:110px}
+.tier,.tier>span[id],.cgroup>span[id]{scroll-margin-top:110px}
 .mband{background:linear-gradient(90deg,#0F3D2E,#1F6F50);color:#fff;padding:44px 0}
 .mband .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .mband h2{color:#fff;margin:.2em 0}.mband p{color:#DCEBE3;margin:0;max-width:640px}.mband .eyebrow{background:rgba(255,255,255,.14);color:#DFF1E6}
