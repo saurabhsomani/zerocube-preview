@@ -1,0 +1,22 @@
+/* First-time Visitor Registration modal — Google Forms–style card */
+.vr-overlay{position:fixed;inset:0;z-index:2147483600;background:rgba(10,28,22,.55);display:flex;align-items:flex-start;justify-content:center;padding:28px 14px 48px;overflow:auto}
+.vr-overlay[hidden]{display:none!important}
+.vr-card{width:min(640px,100%);background:#fff;border-radius:12px;box-shadow:0 18px 50px rgba(18,38,63,.22);overflow:hidden;margin:auto 0}
+.vr-banner{height:10px;background:linear-gradient(90deg,#0F3D2E,#2E8B57,#D9A441)}
+.vr-head{padding:22px 24px 8px}
+.vr-head h2{margin:0 0 6px;font-size:1.45rem;color:#0F3D2E}
+.vr-head p{margin:0;color:#5B6B70;font-size:.95rem}
+.vr-form{padding:8px 24px 22px}
+.vr-row{margin:0 0 14px}
+.vr-row label{display:block;font-weight:700;font-size:.9rem;margin:0 0 6px;color:#1B2A2F}
+.vr-row label span{font-weight:400;color:#5B6B70}
+.vr-row input,.vr-row select{width:100%;padding:11px 12px;border:1px solid #DDE6E1;border-radius:8px;font:inherit;background:#fff}
+.vr-row input:focus,.vr-row select:focus{outline:3px solid #D9A441;outline-offset:1px;border-color:#2E8B57}
+.vr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.vr-actions .btn{min-height:44px}
+.vr-status{margin:10px 0 0;font-size:.92rem}
+.vr-status.ok{color:#1F6B43}
+.vr-status.err{color:#B3261E}
+.vr-footlink{background:none;border:0;padding:0;color:#DCE9E2;font:inherit;cursor:pointer;text-decoration:underline}
+.vr-footlink:hover{color:#fff}
+@media(max-width:560px){.vr-overlay{padding:12px 8px 36px}.vr-head,.vr-form{padding-left:16px;padding-right:16px}}

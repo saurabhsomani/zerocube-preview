@@ -25,7 +25,7 @@ function build(){
   '<div class="frow"><label for="wlEmail">Email *</label><input id="wlEmail" name="email" type="email" required maxlength="120" autocomplete="email"></div>'+
   '<div class="frow"><label for="wlPhone">Phone / WhatsApp * <small>(with country code if outside India)</small></label><input id="wlPhone" name="phone" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 98765 43210 or +44 20 7946 0000"></div>'+
   '<div class="frow"><label for="wlCountry">Country *</label><input id="wlCountry" name="country" required maxlength="60" list="wlCountries" autocomplete="country-name"><datalist id="wlCountries">'+COUNTRIES.map(function(c){return '<option value="'+esc(c)+'">'}).join("")+'</datalist></div>'+
-  '<div class="frow"><label for="wlTier">Membership tier *</label><select id="wlTier" name="tier" required><option value="">Choose a tier…</option>'+TIERS.map(function(t){return '<option>'+esc(t)+'</option>'}).join("")+'<option>Not sure yet — please suggest one</option></select></div>'+
+  '<div class="wl-startup" id="wlStartup" role="note"><b>Startup membership.</b> For early-stage and climate-tech startups: NetZero readiness and baseline carbon accounting, ESG / investor-ready sustainability credibility, and pilot / network access. Startup fee: ₹5,000 / year. MSMEs: ₹25,000 / year.</div>'+'<div class="frow"><label for="wlTier">Membership tier *</label><select id="wlTier" name="tier" required><option value="">Choose a tier…</option>'+TIERS.map(function(t){return '<option>'+esc(t)+'</option>'}).join("")+'<option>Not sure yet — please suggest one</option></select></div>'+
   '<div class="frow"><label for="wlContribute">How would you like to contribute? <small>(optional)</small></label><textarea id="wlContribute" name="contribute" rows="3" maxlength="500" placeholder="Your time, skills, ideas, a classroom, a village, your network… anything you would like to bring."></textarea></div>'+
   '<div class="frow"><label for="wlOrg">Organisation (optional)</label><input id="wlOrg" name="org" maxlength="120" autocomplete="organization"></div>'+
   '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
@@ -38,10 +38,11 @@ function build(){
   dlg.querySelector("#wlClose").addEventListener("click",close);dlg.querySelector("#wlCancel").addEventListener("click",close);
   if(!INLINE)dlg.addEventListener("click",function(e){if(e.target===dlg)close()});
   dlg.addEventListener("close",function(){if(location.hash==="#waitlist")history.replaceState(null,"",location.pathname+location.search);if(opener&&opener.focus)opener.focus()});
-  dlg.querySelector("#wlForm").addEventListener("submit",submit);
+  dlg.querySelector("#wlForm").addEventListener("submit",submit);dlg.querySelector("#wlTier").addEventListener("change",function(){var box=dlg.querySelector("#wlStartup");if(box)box.classList.toggle("is-on",/startup/i.test(this.value));});
 }
 function open(tier,from){if(!dlg)build();opener=from||document.activeElement;var f=dlg.querySelector("#wlForm");
   if(tier){tier=resolveTier(tier);var sel=f.tier;for(var i=0;i<sel.options.length;i++)if(sel.options[i].text===tier){sel.selectedIndex=i;break}}
+  var sbox=dlg.querySelector("#wlStartup");if(sbox)sbox.classList.toggle("is-on",/startup/i.test((f.tier&&f.tier.value)||tier||""));
   dlg.querySelector("#wlStatus").className="pstatus";dlg.querySelector("#wlStatus").innerHTML="";
   if(INLINE){dlg.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){f.name.focus({preventScroll:true})},300);return}
   if(typeof dlg.showModal==="function"){if(!dlg.open)dlg.showModal()}else dlg.setAttribute("open","");
@@ -77,7 +78,7 @@ function mailFallback(d,pre){var body="I would like to join the Zero Cube moveme
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".wl-open");if(b){e.preventDefault();open(b.getAttribute("data-tier")||"",b)}
   var a=e.target.closest&&e.target.closest('a[href$="#waitlist"]');if(a&&/membership\.html#waitlist$/.test(a.getAttribute("href"))&&/membership\.html$/.test(location.pathname)){e.preventDefault();open("",a)}});
 function fromHash(){if(location.hash==="#waitlist"&&(document.getElementById("tiers")||document.getElementById("wlInline")))open("")}
-function initInline(){if(document.getElementById("wlInline")&&!dlg){build();var q=resolveTier(new URLSearchParams(location.search).get("tier"));if(q){var sel=dlg.querySelector("#wlTier");for(var i=0;i<sel.options.length;i++)if(sel.options[i].text===q){sel.selectedIndex=i;break}}}}
+function initInline(){if(document.getElementById("wlInline")&&!dlg){build();var q=resolveTier(new URLSearchParams(location.search).get("tier"));if(q){var sel=dlg.querySelector("#wlTier");for(var i=0;i<sel.options.length;i++)if(sel.options[i].text===q){sel.selectedIndex=i;break}var box=dlg.querySelector("#wlStartup");if(box)box.classList.toggle("is-on",/startup/i.test(q));}}}
 window.addEventListener("hashchange",fromHash);
 function boot(){initInline();fromHash()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
