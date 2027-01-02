@@ -1,0 +1,28 @@
+/* Membership single table, home quote, startup join card */
+.mtable-wrap{overflow-x:auto;margin:18px 0 8px}
+.mtable{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mtable caption{text-align:left;font-weight:700;padding:0 0 10px;color:var(--navy)}
+.mtable th,.mtable td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mtable thead th{background:#0F3D2E;color:#fff;font-size:.9rem}
+.mtable tbody th{color:var(--forest);font-size:1.02rem}
+.mtable tbody tr:nth-child(even){background:#F7FBF8}
+.mtable .mfee{font-weight:700;color:var(--forest);white-space:nowrap}
+.mtable .mfee small{display:block;font-weight:500;color:var(--muted);white-space:normal;margin-top:4px}
+.mtable .btn{white-space:nowrap}
+@media(max-width:760px){
+  .mtable,.mtable thead,.mtable tbody,.mtable th,.mtable td,.mtable tr{display:block;width:100%}
+  .mtable thead{display:none}
+  .mtable tr{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:8px 4px;background:#fff}
+  .mtable td,.mtable tbody th{border:0;padding:8px 12px}
+  .mtable td:before,.mtable tbody th:before{content:attr(data-l);display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+  .mtable .mfee{white-space:normal}
+}
+.homequote{background:linear-gradient(135deg,#F5FAF7,#EAF2F8);padding:56px 0;text-align:center}
+.homequote blockquote{font:600 clamp(1.15rem,2.4vw,1.7rem)/1.45 MA,Lato,sans-serif;color:var(--navy);max-width:920px;margin:0 auto}
+.homequote cite{display:block;margin-top:16px;color:var(--leaf);font-style:normal;font-weight:700}
+.startup-join{margin:22px 0 8px;padding:20px 22px;border:1px solid #CFE3D8;border-radius:14px;background:#F4FAF6}
+.startup-join h3{margin-top:0}
+.startup-join ul{margin:.4em 0 0;padding-left:1.15em}
+.startup-join li{margin:.3em 0}
+.wl-startup{display:none;margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#F4FAF6;border:1px solid #CFE3D8;font-size:.92rem}
+.wl-startup.is-on{display:block}
